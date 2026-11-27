@@ -3,7 +3,7 @@
 [![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&utm_campaign=banner&groupid=877)
 
 <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/🚀_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
-<a href="https://developers.oxylabs.io"><img src="https://img.shields.io/badge/📚_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
+<a href="https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/📚_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
 <a href="https://dashboard.oxylabs.io"><img src="https://img.shields.io/badge/📊_Dashboard-2EA44F?style=for-the-badge" alt="Dashboard"></a>
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
@@ -75,17 +75,17 @@ proxies = {
 }
 ```
 
-Here, you can use country-specific entries. For example, if you enter gb-pr.oxylabs.io instead of PROXY_ADDRESS and 20000 instead of PORT, you’ll acquire a United Kingdom exit node. Please refer to our [documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country#country-specific-entry-nodes) for a complete list of country-specific entry nodes and sticky session details.
+Here, you can use country-specific entries. For example, if you enter gb-pr.oxylabs.io instead of PROXY_ADDRESS and 20000 instead of PORT, you’ll acquire a United Kingdom exit node. Please refer to our [documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877#country-specific-entry-nodes) for a complete list of country-specific entry nodes and sticky session details.
 
 ### Dedicated and Self-Service Datacenter Proxies
 
-If you've purchased a dedicated proxy through our sales team, you’ll have to choose an IP address from the acquired list. You can refer to our [documentation](https://developers.oxylabs.io/proxies/dedicated-datacenter-proxies/enterprise/proxy-lists) for more details. 
+If you've purchased a dedicated proxy through our sales team, you’ll have to choose an IP address from the acquired list. You can refer to our [documentation](https://developers.oxylabs.io/proxies/dedicated-datacenter-proxies/enterprise/proxy-lists?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) for more details. 
 
-If you used the self-service dashboard instead, the port number corresponds with the sequential number of the IP address from the obtained list – more details are available in our [documentation](https://developers.oxylabs.io/proxies/dedicated-datacenter-proxies/self-service/proxy-list).
+If you used the self-service dashboard instead, the port number corresponds with the sequential number of the IP address from the obtained list – more details are available in our [documentation](https://developers.oxylabs.io/proxies/dedicated-datacenter-proxies/self-service/proxy-list?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877).
 
 ### Datacenter Proxies
 
-You can also use country-specific entries with Datacenter Proxies. For instance, for example, if you want to rotate France proxy pool only, use rotating port 8000 together with a parameter country-FR in your username: you’ll have a French exit node. Please refer to our [documentation](https://developers.oxylabs.io/products/proxies/datacenter-proxies/select-country) for the entire list of country-specific entries.
+You can also use country-specific entries with Datacenter Proxies. For instance, for example, if you want to rotate France proxy pool only, use rotating port 8000 together with a parameter country-FR in your username: you’ll have a French exit node. Please refer to our [documentation](https://developers.oxylabs.io/products/proxies/datacenter-proxies/select-country?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) for the entire list of country-specific entries.
 
 **Step 3:** The last step is to send an HTTP request using a method of your `choice—get()`, `post(), or `put()` —and pass the `proxies` dictionary along the target URL.
 
@@ -166,7 +166,7 @@ Unlike Residential and Shared Datacenter Proxies,  Dedicated Datacenter Proxies 
 
 This straightforward process involves creating a list of proxy endpoints and randomly selecting one before every new HTTP request. 
 
-Assuming you have a [proxy list](https://developers.oxylabs.io/products/proxies/dedicated-datacenter-proxies/self-service/proxy-list), you can use the following code to rotate the proxies from the given proxy list:
+Assuming you have a [proxy list](https://developers.oxylabs.io/products/proxies/dedicated-datacenter-proxies/self-service/proxy-list?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877), you can use the following code to rotate the proxies from the given proxy list:
 
 ```
 import requests
