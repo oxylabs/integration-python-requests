@@ -8,11 +8,30 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is proxy integration with Python Requests?](#what-is-proxy-integration-with-python-requests)
 - [Installing requests](#installing-requests)
 - [Configuring proxies](#configuring-proxies)
 - [Configuring session proxies](#configuring-session-proxies)
 - [Testing proxy connection](#testing-proxy-connection)
 - [Rotating proxies with Python Requests](#rotating-proxies-with-python-requests)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is proxy integration with Python Requests?
+
+Integration of Python Requests with a proxy means routing the library's HTTP traffic through an
+intermediary server instead of connecting to the target directly. The `requests` library reads a
+`proxies` dictionary keyed by scheme, so a proxy is applied per request or, with a `Session`,
+across every request that session makes.
+
+That single dictionary is the whole integration surface. What changes between proxy products is the
+endpoint and the username format: [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) select a country through the
+username, [Dedicated Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) are addressed from a proxy list, and shared
+[Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) use a country-specific entry node. The examples in this repository
+cover each one, then move on to session reuse and to rotating a list of endpoints.
 
 ## Installing requests
 
@@ -233,6 +252,58 @@ The `for` loop makes as many HTTP requests as the length of the `proxies` list. 
 
 For a more detailed guide on proxy integration with Python requests, please check our [website](https://oxylabs.io/resources/integrations/python-requests?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877). 
 
+## Practical use cases
 
+| Use case | What it shows |
+| --- | --- |
+| Routing a single request | A `proxies` dict passed to `requests.get()`, with credentials in the URL |
+| Residential Proxies | The `pr.oxylabs.io:7777` entry point and country selection in the username |
+| Dedicated Datacenter Proxies | Enterprise and self-service proxy lists, and how each is addressed |
+| Shared Datacenter Proxies | The `dc.oxylabs.io` endpoint with country targeting |
+| Session proxies | A `requests.Session()` carrying one proxy across every call it makes |
+| Rotating proxies | Picking an endpoint at random from a list, and iterating the list in order |
 
+## Why choose Oxylabs?
 
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Where do the proxy credentials go?
+
+Into the proxy URL itself — `http://USER:PASS@HOST:PORT`. Keep them out of the source file and read them from environment variables or a secrets store; the examples here inline them only for readability.
+
+### How do I pick a country?
+
+Through the username, not a separate parameter. Residential usernames take a `cc-` fragment and datacenter traffic uses a country-specific entry node — both are covered in the [Configuring proxies](#configuring-proxies) section and in the [documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877).
+
+### Why use a `Session` instead of `requests.get()`?
+
+A `Session` keeps the connection pool, cookies and the proxy setting across calls, so you configure the proxy once rather than on every request. It is also faster, because the TCP and TLS handshake is not repeated for each call.
+
+### How do I confirm the proxy is actually being used?
+
+Request an IP echo endpoint through the proxy and compare the address with your own. The [Testing proxy connection](#testing-proxy-connection) section does exactly that.
+
+### Do I still need proxies if I use a scraping API?
+
+No — [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) performs the request on its own infrastructure and returns the finished page, so there is no proxy to configure in your code. Proxies are the right tool when you want to keep your own request logic and only change the route it takes.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877)
+- [Python Requests integration guide](https://oxylabs.io/resources/integrations/python-requests?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877)
+- [Proxy integration guides](https://github.com/oxylabs/proxy-integrations) — the same setup in other tools and languages
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
