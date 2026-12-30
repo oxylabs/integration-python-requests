@@ -96,6 +96,17 @@ proxies = {
 
 Here, you can use country-specific entries. For example, if you enter gb-pr.oxylabs.io instead of PROXY_ADDRESS and 20000 instead of PORT, you’ll acquire a United Kingdom exit node. Please refer to our [documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings/select-country?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877#country-specific-entry-nodes) for a complete list of country-specific entry nodes and sticky session details.
 
+To cover several markets without a separate entry node for each, list up to 20 ISO 3166-1 alpha-2 country codes in the `cc` parameter of the username. The rotating endpoint then draws exit nodes from all of them, in proportion to the pool available in each country:
+
+```
+proxies = {
+    "http": "http://USERNAME-cc-DE,FR,GB,US,LT:PASSWORD@pr.oxylabs.io:7777",
+    "https": "http://USERNAME-cc-DE,FR,GB,US,LT:PASSWORD@pr.oxylabs.io:7777"
+}
+```
+
+City, state, ZIP and ASN targeting do not apply alongside a country list. Multiple country selection is available for Residential and Mobile Proxies; see the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877).
+
 ### Dedicated and Self-Service Datacenter Proxies
 
 If you've purchased a dedicated proxy through our sales team, you’ll have to choose an IP address from the acquired list. You can refer to our [documentation](https://developers.oxylabs.io/proxies/dedicated-datacenter-proxies/enterprise/proxy-lists?utm_source=github&utm_medium=referral&utm_content=integration-python-requests&groupid=877) for more details. 
